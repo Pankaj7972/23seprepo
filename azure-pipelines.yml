@@ -41,7 +41,7 @@ parameters:
 stages:
 
   - stage: tfsecstage
-    condition: ${{parameters.tfsec,true}}
+    condition: ${{eq(parameters.tfsec,true)}}
     displayName: TFSEC-STAGE
     jobs:
       - job: tfsecjob
@@ -58,7 +58,7 @@ stages:
     dependsOn: tfsecstage
     condition: and(${{eq(parameters.validatetask,true)}},succeeded()) 
     jobs:
-      - job: validate-job 
+      - job: validatejob 
         displayName: VALIDATE-JOB 
         steps:
         - task: TerraformTask@5
@@ -80,7 +80,7 @@ stages:
     dependsOn: validatestage
     condition: succeeded()
     jobs:
-      - job: 
+      - job: planjob
         displayName: PLAN-JOB 
         steps:
         - task: TerraformTask@5
